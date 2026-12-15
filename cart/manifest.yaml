@@ -34,6 +34,21 @@ spec:
       containers:
       - name: cart
         image: joindevops/cart:1.0.0
+        readinessProbe:            # controls whether the pod is in Service endpoints
+          httpGet:
+            path: /health
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          failureThreshold: 3
+        livenessProbe:             # controls restarts — keep it lenient
+          httpGet:
+            path: /health
+            port: 8080
+          initialDelaySeconds: 20
+          periodSeconds: 10
+          timeoutSeconds: 3
+          failureThreshold: 3
         envFrom:
         - configMapRef:
             name: cart
